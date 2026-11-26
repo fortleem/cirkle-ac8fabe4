@@ -224,7 +224,7 @@ export function MailPlusWorkspace({ userId, refreshToken, onCompose }: { userId:
                         <p className="mt-2 text-sm font-medium">{message.subject || "(No subject)"}</p>
                         <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{message.body}</p>
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                          {message.intent ? <span className="rounded-md bg-secondary/10 px-2 py-1 text-[10px] text-secondary">{message.intent.replaceAll("_", " ")}</span> : null}
+                          {message.intent ? <span className="rounded-md bg-secondary/10 px-2 py-1 text-[10px] text-secondary">{message.intent.replace(/_/g, " ")}</span> : null}
                           {activeLabels.map((label) => <span key={label} className="rounded-md border border-border/60 px-2 py-1 text-[10px] text-muted-foreground">{label}</span>)}
                           {snoozed ? <span className="rounded-md bg-muted px-2 py-1 text-[10px] text-muted-foreground">Snoozed</span> : null}
                         </div>
